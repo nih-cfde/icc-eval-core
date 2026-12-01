@@ -32,7 +32,7 @@ mkdirSync(OUTPUT_PATH, { recursive: true });
 /** ========================================================================= */
 
 divider("Opportunities");
-timeStart("Opportunities", 60 * 1000);
+timeStart("Opportunities", 2 * 60 * 1000);
 const opportunities = await getOpportunities();
 saveFile(opportunities, `${OUTPUT_PATH}/opportunities.json`);
 // saveFile(opportunities, `${MANUAL_PATH}/opportunities.json`);
@@ -41,7 +41,7 @@ timeEnd("Opportunities");
 /** ========================================================================= */
 
 divider("Projects");
-timeStart("Projects", 30 * 1000);
+timeStart("Projects", 1 * 60 * 1000);
 const { coreProjects, projects } = await getProjects(
   opportunities.map((opportunity) => opportunity.id),
 );
@@ -52,7 +52,7 @@ timeEnd("Projects");
 /** ========================================================================= */
 
 divider("Publications");
-timeStart("Publications", 60 * 1000);
+timeStart("Publications", 2 * 60 * 1000);
 const publications = await getPublications(
   projects.map((project) => project.coreProject),
 );
@@ -72,7 +72,7 @@ timeEnd("Journals");
 /** ========================================================================= */
 
 divider("Analytics");
-timeStart("Analytics", 15 * 60 * 1000);
+timeStart("Analytics", 30 * 60 * 1000);
 const analytics = await getAnalytics();
 saveFile(analytics, `${OUTPUT_PATH}/analytics.json`);
 const analyticsOverview = await getAnalyticsOverview(analytics);
@@ -82,7 +82,7 @@ timeEnd("Analytics");
 /** ========================================================================= */
 
 divider("Repositories");
-timeStart("Repositories", 30 * 60 * 1000);
+timeStart("Repositories", 45 * 60 * 1000);
 const repositories = await getRepositories(
   coreProjects.map((coreProject) => coreProject.id),
 );
@@ -110,7 +110,7 @@ saveFile(coreProjects, `${OUTPUT_PATH}/core-projects.json`);
 /** ========================================================================= */
 
 divider("DRC");
-timeStart("DRC", 3 * 60 * 1000);
+timeStart("DRC", 5 * 60 * 1000);
 const { dcc, file, code } = await getDrc();
 saveFile(dcc, `${OUTPUT_PATH}/drc-dcc.json`);
 saveFile(file, `${OUTPUT_PATH}/drc-file.json`);
@@ -120,7 +120,7 @@ timeEnd("DRC");
 /** ========================================================================= */
 
 divider("Users");
-timeStart("Users", 20 * 1000);
+timeStart("Users", 1 * 60 * 1000);
 const users = await getUsers();
 saveFile(users, `${OUTPUT_PATH}/users.json`);
 timeEnd("Users");
@@ -128,7 +128,7 @@ timeEnd("Users");
 /** ========================================================================= */
 
 divider("Events");
-timeStart("Events", 20 * 1000);
+timeStart("Events", 1 * 60 * 1000);
 const events = await getEvents();
 saveFile(events, `${OUTPUT_PATH}/events.json`);
 timeEnd("Events");
